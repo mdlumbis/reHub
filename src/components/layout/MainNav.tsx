@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { MessageSquare } from "lucide-react";
+import { getUnreadMessageCount } from "@/lib/provider";
 import { getCurrentProfile } from "@/lib/supabase/server";
 import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
@@ -18,6 +20,8 @@ export async function MainNav() {
   const name = profile?.full_name || profile?.email?.split("@")[0] || "";
   const firstName = name.split(/\s+/)[0];
   const home = profile?.role === "provider" ? "/provider" : "/patient";
+  const inbox = profile?.role === "provider" ? "/provider/inbox" : "/patient/messages";
+  const unread = profile ? await getUnreadMessageCount() : 0;
 
   return (
     <header className="border-b border-line bg-white">
@@ -27,6 +31,14 @@ export async function MainNav() {
         {profile ? (
           <div className="flex items-center gap-4">
             <span className="hidden text-sm text-muted sm:inline">Hello, {firstName}</span>
+            <Link href={inbox} className="relative text-muted hover:text-ink" aria-label={`Messages${unread ? `, ${unread} unread` : ""}`}>
+              <MessageSquare className="h-5 w-5" />
+              {unread > 0 && (
+                <span className="absolute -top-2 -right-2.5 min-w-4 rounded-full bg-brand px-1 text-center text-[10px] leading-4 font-semibold text-white">
+                  {unread}
+                </span>
+              )}
+            </Link>
             <Link
               href={home}
               className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand"

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, MessageSquare, X } from "lucide-react";
+import { startConversation } from "@/lib/messages-actions";
+import { getCurrentProfile } from "@/lib/supabase/server";
 import { Avatar } from "@/components/ui/Avatar";
 import {
   getLocationCoords,
@@ -45,10 +47,11 @@ export default async function ProviderProfilePage({ params, searchParams }: Page
 
   // Five weekdays starting today (+ week offset), and the open slots in them.
   const days = weekdays(daysFromNow(week * 7), 5);
-  const [slots, nextSlots, origin] = await Promise.all([
+  const [slots, nextSlots, origin, viewer] = await Promise.all([
     getOpenSlots(p.id, new Date(Date.parse(days[0].key + "T00:00:00+08:00")), new Date(Date.parse(days[4].key + "T23:59:59+08:00"))),
     getOpenSlots(p.id, now(), daysFromNow(60)),
     getLocationCoords(location),
+    getCurrentProfile(),
   ]);
   const earliest = nextSlots[0];
   const distance =
@@ -194,6 +197,22 @@ export default async function ProviderProfilePage({ params, searchParams }: Page
               </>
             ) : (
               <p className="mt-4 text-sm text-muted">No open times in the next 60 days.</p>
+            )}
+            {viewer ? (
+              viewer.id !== p.id && (
+                <form action={startConversation.bind(null, p.id)}>
+                  <button className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-line bg-white font-semibold text-ink hover:border-brand">
+                    <MessageSquare className="h-4 w-4" /> Message {p.profession === "Physiatrist" ? "doctor" : "provider"}
+                  </button>
+                </form>
+              )
+            ) : (
+              <Link
+                href={`/login?next=${encodeURIComponent(`/providers/${p.username}`)}`}
+                className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-line bg-white font-semibold text-ink hover:border-brand"
+              >
+                <MessageSquare className="h-4 w-4" /> Log in to message
+              </Link>
             )}
           </section>
 

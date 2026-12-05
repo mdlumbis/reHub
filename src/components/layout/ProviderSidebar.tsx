@@ -4,8 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, LogOut } from "lucide-react";
 import { Logo } from "./Logo";
+import { Avatar } from "@/components/ui/Avatar";
 
-const SECTIONS: { title?: string; links: { href: string; label: string; badge?: "inbox" }[] }[] = [
+type Badge = "referrals" | "messages";
+
+const SECTIONS: { title?: string; links: { href: string; label: string; badge?: Badge }[] }[] = [
   {
     links: [
       { href: "/provider", label: "Dashboard" },
@@ -17,8 +20,13 @@ const SECTIONS: { title?: string; links: { href: string; label: string; badge?: 
     title: "Referrals",
     links: [
       { href: "/provider/referrals/new", label: "Send a referral" },
-      { href: "/provider/referrals", label: "Inbox", badge: "inbox" },
+      { href: "/provider/referrals", label: "My referrals", badge: "referrals" },
+      { href: "/provider/colleagues", label: "Find a colleague" },
     ],
+  },
+  {
+    title: "Messages",
+    links: [{ href: "/provider/inbox", label: "Inbox", badge: "messages" }],
   },
   {
     title: "Practice",
@@ -31,29 +39,40 @@ const SECTIONS: { title?: string; links: { href: string; label: string; badge?: 
 
 export function ProviderSidebar({
   displayName,
-  initials,
+  firstName,
+  lastName,
+  photoUrl,
   profession,
-  inboxCount,
+  verified,
+  counts,
 }: {
   displayName: string;
-  initials: string;
+  firstName: string;
+  lastName: string;
+  photoUrl: string | null;
   profession: string;
-  inboxCount: number;
+  verified: boolean;
+  counts: Record<Badge, number>;
 }) {
   const pathname = usePathname();
   const isActive = (href: string) =>
-    href === "/provider" || href === "/provider/referrals" ? pathname === href : pathname.startsWith(href);
+    href === "/provider"
+      ? pathname === href
+      : href === "/provider/referrals"
+        ? pathname.startsWith(href) && !pathname.startsWith("/provider/referrals/new")
+        : pathname.startsWith(href);
 
   return (
-    <aside className="flex w-full shrink-0 flex-col border-b border-line bg-white px-6 py-6 lg:sticky lg:top-0 lg:h-screen lg:w-[236px] lg:border-r lg:border-b-0">
+    <aside className="flex w-full print:hidden shrink-0 flex-col border-b border-line bg-white px-6 py-6 lg:sticky lg:top-0 lg:h-screen lg:w-[236px] lg:border-r lg:border-b-0">
       <Logo />
 
       <div className="mt-8">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand">
-          {initials}
-        </span>
+        <Avatar photoUrl={photoUrl} firstName={firstName} lastName={lastName} size={44} />
         <p className="mt-3 font-semibold text-ink">{displayName}</p>
-        <p className="text-sm text-muted">{profession}</p>
+        <p className="text-sm text-muted">
+          {profession}
+          {!verified && <span className="text-amber-700"> · Not yet verified</span>}
+        </p>
       </div>
 
       <nav className="mt-8 flex flex-col gap-6">
@@ -70,7 +89,9 @@ export function ProviderSidebar({
                     }`}
                   >
                     {l.label}
-                    {l.badge && inboxCount > 0 && <span className="text-xs text-brand">{inboxCount}</span>}
+                    {l.badge && counts[l.badge] > 0 && (
+                      <span className="rounded-full bg-brand px-1.5 text-xs font-semibold text-white">{counts[l.badge]}</span>
+                    )}
                   </Link>
                 </li>
               ))}

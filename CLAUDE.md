@@ -27,12 +27,15 @@ src/
     auth/signout/  POST route to log out
   components/
     layout/        Logo, MainNav, AuthHeader, Footer, ProviderSidebar
+    provider/      workspace building blocks (PageHeader, Card, Pill, ImageUpload, AppointmentActions)
+    messages/      Inbox + Thread, shared by /provider/inbox and /patient/messages
     ui/            reusable UI pieces (form.tsx: Field, TextInput, Select, MultiSelect, Notice)
   lib/
     supabase/      client.ts (browser), server.ts (server), proxy.ts (session + route guard)
     constants.ts   static homepage content
     options.ts     dropdown options (locations, ID types, professions, specializations)
-    provider.ts    provider workspace data (getProviderContext, queue, referrals)
+    provider.ts    provider workspace data (getProviderContext, appointments, referrals, patients)
+    messages.ts    conversations + messages (server); messages-actions.ts: start/send (server actions)
     types.ts       shared types (Role, Profile)
   proxy.ts         runs on every request: refreshes session, protects /patient and /provider
 supabase/migrations/  SQL files, numbered. Never edit an old one; add a new file.
@@ -69,11 +72,14 @@ supabase/migrations/  SQL files, numbered. Never edit an old one; add a new file
 | `locations` | city name → lat/lng (same list as `LOCATIONS` in options.ts) | anyone |
 | `availability_slots` | bookable times (`is_booked`) | anyone reads; provider manages own |
 | `appointments` | bookings: patient, provider, slot, service, coverage, quoted fee, status | patient + provider read; provider updates `status` only |
-| `patient_records` | provider's own patient list (MRN auto) | owner provider; referral recipients read |
+| `patient_records` | provider's own patient list (MRN auto); created automatically when a patient books | owner provider; referral recipients read |
 | `referrals` | 7-field referral, `to_profession` and optional `to_provider_id`, status | sender manages drafts; recipient reads |
 | `search_providers(...)` | search + filters + distance ranking + earliest slot + min fee | anyone (rpc) |
 | `book_appointment(..., p_mode)` / `cancel_appointment(id, reason, note)` | the only way to create/cancel bookings. `p_mode` must be one of the provider's `visit_modes`; slot and service must belong to the same provider. Cancelling records who/when/why; patients can't cancel online within 2 h of the start (`PATIENT_CANCEL_CUTOFF_HOURS` in `src/lib/appointments.ts`) | logged-in patient / either party |
-| `respond_to_referral(id, accept)` | recipient accepts/declines | recipient |
+| `respond_to_referral(id, accept)` | recipient accepts/declines; accepting copies the patient into the recipient's `patient_records` | recipient |
+| `referral_list(box)` / `referral_detail(id)` | referrals with names of the other provider (`box`: received, sent, drafts) | sender / recipient |
+| `conversations`, `messages` | 1:1 messages, patient <-> provider and provider <-> provider | members only; start with `start_conversation(other_id)`; list with `my_conversations()`, badge with `unread_message_count()` |
+| Storage `avatars` (public), `prc-ids` (private) | provider photos, PRC ID photos, path `<user id>/...` | owner writes; PRC IDs owner-only read |
 
 - Call functions with `supabase.rpc("search_providers", { p_location: "Makati City, Metro Manila" })`.
 - All fees are **starting fees**; always show "final amount set on the day of treatment".
