@@ -27,7 +27,8 @@ export function Avatar({
         alt={alt}
         width={size}
         height={size}
-        unoptimized={photoUrl.endsWith(".svg")}
+        // Uploaded photos live on Supabase Storage (already resized); local SVGs can't be optimized.
+        unoptimized={photoUrl.endsWith(".svg") || !photoUrl.startsWith("/")}
         className={`${radius} shrink-0 object-cover ${className}`}
         style={{ width: size, height: size }}
       />

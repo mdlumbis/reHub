@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarCheck2, CalendarDays, CalendarX2, ClipboardList, Clock, CreditCard, MapPin, Phone } from "lucide-react";
+import { CalendarCheck2, CalendarDays, CalendarX2, ClipboardList, Clock, CreditCard, MapPin, MessageSquare, Phone } from "lucide-react";
+import { startConversation } from "@/lib/messages-actions";
 import { Notice } from "@/components/ui/form";
 import { CANCEL_REASON_LABEL, PATIENT_CANCEL_CUTOFF_HOURS, patientCanCancelOnline } from "@/lib/appointments";
 import { formatLongDate, formatPeso, formatSlotLabel, formatTime, isPast, VISIT_MODE_LABEL, providerName } from "@/lib/format";
@@ -181,8 +182,13 @@ export default async function AppointmentPage({ params, searchParams }: PageProp
             View provider
           </Link>
         )}
-        <Link href="/search" className="rounded-lg border border-line bg-white px-5 py-3 text-sm font-semibold text-ink hover:border-brand">
-          Find more care
+        <form action={startConversation.bind(null, a.provider_id)}>
+          <button className="flex items-center gap-2 rounded-lg border border-line bg-white px-5 py-3 text-sm font-semibold text-ink hover:border-brand">
+            <MessageSquare className="h-4 w-4" /> Message provider
+          </button>
+        </form>
+        <Link href="/patient" className="rounded-lg border border-line bg-white px-5 py-3 text-sm font-semibold text-ink hover:border-brand">
+          My appointments
         </Link>
         {canCancelOnline && (
           <div className="ml-auto">

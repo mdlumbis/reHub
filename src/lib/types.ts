@@ -16,6 +16,17 @@ export type ProviderDetails = {
   fee_min: number | null;
   fee_max: number | null;
   verification_status: "pending" | "verified" | "rejected";
+  photo_url?: string | null;
+  prc_status?: "pending" | "verified" | "rejected";
+};
+
+/** One row of provider_details.education (stored as JSON). */
+export type EducationEntry = {
+  kind: "college" | "medical" | "postgrad" | "residency" | "other";
+  title: string;
+  school: string;
+  start: string; // YYYY-MM or ""
+  end: string; // YYYY-MM, "" = ongoing
 };
 
 export function isRole(value: unknown): value is Role {
