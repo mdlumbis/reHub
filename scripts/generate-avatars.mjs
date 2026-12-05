@@ -15,6 +15,9 @@ const PEOPLE = {
   "carla.mendoza":   { hair: "variant39", bg: "e6f0ec" },
   "paolo.garcia":    { hair: "variant55", bg: "dbe7f0", beard: true },
   "jose.navarro":    { hair: "variant42", bg: "d4e6e0" },
+  // Test accounts (supabase/seed/test_accounts.sql)
+  "beatriz.santiago": { hair: "variant47", bg: "efe6dc" },
+  "marco.delarosa":   { hair: "variant09", bg: "dbe7f0" },
 };
 
 mkdirSync("public/avatars", { recursive: true });

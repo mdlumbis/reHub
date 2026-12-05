@@ -53,7 +53,7 @@ export function FeesForm({
         const fd = new FormData(ev.currentTarget);
         startTransition(() => action(fd));
       }}
-      className="grid gap-6 lg:grid-cols-[1fr_400px]"
+      className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]"
     >
       <input type="hidden" name="services" value={JSON.stringify(rows)} />
 

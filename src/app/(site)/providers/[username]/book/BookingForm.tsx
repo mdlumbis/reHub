@@ -87,7 +87,7 @@ export function BookingForm({
         const data = new FormData(e.currentTarget);
         startTransition(() => action(data));
       }}
-      className="mt-8 grid gap-6 lg:grid-cols-[1fr_412px]"
+      className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_412px]"
       noValidate
     >
       <input type="hidden" name="slot_id" value={slot?.id ?? ""} />

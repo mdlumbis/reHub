@@ -45,12 +45,12 @@ export function AppointmentActions({
 
   if (cancelling) {
     return (
-      <div className="flex flex-col items-end gap-2">
+      <div className="flex flex-col items-start gap-2 lg:items-end">
         <input
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Reason the patient will see (optional)"
-          className="h-9 w-64 rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
+          className="h-9 w-full max-w-64 rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
         />
         <div className="flex gap-2">
           <button type="button" className={smallButton} onClick={() => setCancelling(false)} disabled={pending}>
@@ -71,8 +71,8 @@ export function AppointmentActions({
   }
 
   return (
-    <div className="flex flex-col items-end gap-1">
-      <div className="flex flex-wrap justify-end gap-2">
+    <div className="flex flex-col items-start gap-1 lg:items-end">
+      <div className="flex flex-wrap gap-2 lg:justify-end">
         {(steps ? (STEPS[status] ?? []) : []).map((s) => (
           <button
             key={s.to}

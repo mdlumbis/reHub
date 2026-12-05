@@ -86,7 +86,7 @@ export default async function ProviderDashboardPage() {
         </div>
       )}
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard
           label="In clinic today"
           value={active.length}
@@ -117,7 +117,7 @@ export default async function ProviderDashboardPage() {
         />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
+      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <section className="rounded-2xl border border-line bg-white p-6">
           <div className="flex items-start justify-between">
             <div>
@@ -134,7 +134,7 @@ export default async function ProviderDashboardPage() {
           {appointments.length ? (
             <ul className="mt-4 divide-y divide-line">
               {appointments.map((a) => (
-                <li key={a.id} className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-6">
+                <li key={a.id} className="flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:gap-6">
                   <span className="w-20 shrink-0 text-sm text-body">{formatTime(a.starts_at)}</span>
                   <div className="min-w-0 flex-1">
                     <p className={`font-semibold ${a.status === "cancelled" ? "text-muted line-through" : "text-ink"}`}>
@@ -144,7 +144,7 @@ export default async function ProviderDashboardPage() {
                       {[a.service, a.reason, a.coverage ?? "Self-pay", VISIT_MODE_LABEL[a.mode]].filter(Boolean).join(" · ")}
                     </p>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3 lg:shrink-0 lg:justify-end">
                     <Pill tone={a.id === nextUp?.id ? "brand" : TONE[a.status]}>
                       {a.id === nextUp?.id && a.status === "booked" ? "Next" : APPOINTMENT_STATUS_LABEL[a.status]}
                     </Pill>
