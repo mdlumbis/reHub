@@ -17,6 +17,17 @@
   --color-muted: #6b7a77;        /* secondary text */
   --color-line: #e3e7e5;         /* borders */
   --color-canvas: #f6f6f4;       /* page background */
+
+  /* Illustrations only (src/components/illustrations) */
+  --color-illus-leaf: #7fb88f;
+  --color-illus-sky: #dbe7f0;
+  --color-illus-sand: #efe6dc;
+  --color-illus-steel: #8aa29d;
+  --color-illus-skin-1: #f3cfb3;
+  --color-illus-skin-2: #c98f68;
+  --color-illus-skin-3: #8d5a3f;
+  --color-illus-hair: #2f2a28;
+  --color-illus-grey: #c9ccc9;
 }
 
 html,

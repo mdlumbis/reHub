@@ -1,6 +1,10 @@
 import { ShieldCheck } from "lucide-react";
 import { isRole } from "@/lib/types";
 import { LoginForm } from "./LoginForm";
+import {
+  PatientWalkIllustration,
+  ProviderReferralIllustration,
+} from "@/components/illustrations/Illustrations";
 
 const COPY = {
   patient: {
@@ -28,18 +32,32 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <h1 className="mt-7 max-w-md text-5xl leading-[1.1] font-medium tracking-tight text-ink">
           {copy.headline}
         </h1>
-        <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">{copy.body}</p>
-        {/* Replace with an illustration or photo */}
-        <div className="mt-8 h-[346px] w-full max-w-[480px] rounded-3xl bg-brand-mist" aria-hidden />
+        <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
+          {copy.body}
+        </p>
+        <div className="mt-8 w-full max-w-[480px] overflow-hidden rounded-3xl">
+          {role === "provider" ? (
+            <ProviderReferralIllustration className="h-auto w-full" />
+          ) : (
+            <PatientWalkIllustration className="h-auto w-full" />
+          )}
+        </div>
         <p className="mt-8 flex items-center gap-2 text-sm text-muted">
-          <ShieldCheck className="h-5 w-5 text-brand" /> Private by design. Built around your care.
+          <ShieldCheck className="h-5 w-5 text-brand" /> Private by design.
+          Built around your care.
         </p>
       </section>
 
       <section className="rounded-3xl border border-line bg-white p-8 sm:p-9">
-        <p className="text-xs font-semibold tracking-[0.15em] text-brand uppercase">Welcome to reHUB</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink">Welcome back</h2>
-        <p className="mt-3 text-muted">Log in or register to continue your care journey.</p>
+        <p className="text-xs font-semibold tracking-[0.15em] text-brand uppercase">
+          Welcome to reHUB
+        </p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink">
+          Welcome back
+        </h2>
+        <p className="mt-3 text-muted">
+          Log in or register to continue your care journey.
+        </p>
         <LoginForm key={role} initialRole={role} next={next} />
       </section>
     </main>

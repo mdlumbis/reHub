@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarDays, ChevronRight, MessageSquare, Search } from "lucide-react";
+import { ChevronRight, MessageSquare, Search } from "lucide-react";
 import { createClient, getCurrentProfile } from "@/lib/supabase/server";
 import { formatSlotLabel, formatTime, formatLongDate, now, providerName, VISIT_MODE_LABEL } from "@/lib/format";
 import { getUnreadMessageCount } from "@/lib/provider";
 import { AccountForm } from "./AccountForm";
+import { EmptyCalendarIllustration } from "@/components/illustrations/Illustrations";
 
 export const metadata = { title: "My appointments · reHUB" };
 export const dynamic = "force-dynamic";
@@ -74,7 +75,7 @@ export default async function PatientHome() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-6">
           <section className="rounded-2xl border border-line bg-white p-6">
             <h2 className="text-xl font-semibold text-ink">Upcoming appointments</h2>
@@ -86,7 +87,7 @@ export default async function PatientHome() {
               </ul>
             ) : (
               <div className="mt-4 flex flex-col items-center rounded-xl border border-dashed border-line px-6 py-10 text-center">
-                <CalendarDays className="h-8 w-8 text-brand" />
+                <EmptyCalendarIllustration className="h-24 w-32" />
                 <p className="mt-3 font-semibold text-ink">No upcoming appointments</p>
                 <p className="mt-1 text-sm text-muted">Find a physiatrist or therapist near you and book a time.</p>
                 <Link href="/search" className="mt-4 text-sm font-semibold text-brand hover:underline">

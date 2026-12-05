@@ -79,7 +79,7 @@ export function ProfileForm({ initial, isPhysiatrist }: { initial: ProfileValues
             <TextInput name="last_name" defaultValue={initial.last_name} invalid={!!fe.last_name} />
           </Field>
         </div>
-        <div className="grid gap-5 sm:grid-cols-[1fr_1fr_160px]">
+        <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_1fr_160px]">
           <Field label="Credentials" hint="e.g. MD, FPARM or PTRP" error={fe.credentials}>
             <TextInput name="credentials" defaultValue={initial.credentials} maxLength={60} />
           </Field>

@@ -83,7 +83,7 @@ export function ReferralForm({
   };
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="grid gap-6 lg:grid-cols-[1fr_380px]">
+    <form onSubmit={(e) => e.preventDefault()} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
       {v.id && <input type="hidden" name="id" value={v.id} />}
       <div className="flex min-w-0 flex-col gap-6">
         <section className="rounded-2xl border border-line bg-white p-6">
@@ -213,7 +213,7 @@ export function ReferralForm({
       </div>
 
       {/* Preview */}
-      <aside className="lg:sticky lg:top-6 lg:self-start">
+      <aside className="xl:sticky xl:top-6 xl:self-start">
         <div className="overflow-hidden rounded-2xl border border-line bg-white">
           <div className="bg-brand px-6 py-5 text-white">
             <p className="flex items-center gap-2 text-lg font-semibold">

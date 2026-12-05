@@ -43,7 +43,7 @@ export function AddPatient() {
         <Field label="Full name" error={fe.full_name}>
           <TextInput name="full_name" autoFocus invalid={!!fe.full_name} />
         </Field>
-        <div className="grid grid-cols-[1fr_120px] gap-3">
+        <div className="grid grid-cols-[minmax(0,1fr)_120px] gap-3">
           <Field label="Birth date" error={fe.birth_date}>
             <input type="date" name="birth_date" className={inputClass} />
           </Field>
