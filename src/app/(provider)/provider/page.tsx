@@ -70,11 +70,22 @@ export default async function ProviderDashboardPage() {
           <div className="flex gap-3">
             <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
             <div>
-              <p className="font-semibold text-ink">Your profile isn&apos;t visible to patients yet</p>
-              <p className="mt-1 text-sm text-body">
-                You can already refer and message colleagues. Patients find you once your profile is complete and your PRC
-                licence and clinic address are verified.
-              </p>
+              {details?.verification_status === "rejected" ? (
+                <>
+                  <p className="font-semibold text-ink">reHUB couldn&apos;t verify your profile yet</p>
+                  <p className="mt-1 text-sm text-body">
+                    {details.verification_note ?? "Please check your PRC details."} Update your profile and reHUB will review it again.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="font-semibold text-ink">Your profile isn&apos;t visible to patients yet</p>
+                  <p className="mt-1 text-sm text-body">
+                    You can already refer and message colleagues. Patients find you once your profile is complete and your PRC
+                    licence and clinic address are verified.
+                  </p>
+                </>
+              )}
             </div>
           </div>
           <Link

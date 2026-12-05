@@ -32,9 +32,17 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   // Make sure the account matches the tab the user picked.
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role")
+    .select("role, is_admin, is_active")
     .eq("id", data.user.id)
     .single();
+
+  if (profile && profile.is_active === false) {
+    await supabase.auth.signOut();
+    return { error: "This account has been deactivated. Contact reHUB support.", email };
+  }
+  // Admins can log in from either tab and land in the admin area.
+  if (profile?.is_admin) redirect(safeNext(formData.get("next"), "/admin"));
+
   const actualRole: Role = isRole(profile?.role)
     ? profile.role
     : isRole(data.user.user_metadata?.role)

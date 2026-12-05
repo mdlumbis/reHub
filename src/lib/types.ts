@@ -8,6 +8,8 @@ export type Profile = {
   username?: string | null;
   first_name?: string | null;
   last_name?: string | null;
+  is_admin?: boolean;
+  is_active?: boolean;
 };
 
 export type ProviderDetails = {
@@ -18,6 +20,7 @@ export type ProviderDetails = {
   verification_status: "pending" | "verified" | "rejected";
   photo_url?: string | null;
   prc_status?: "pending" | "verified" | "rejected";
+  verification_note?: string | null;
 };
 
 /** One row of provider_details.education (stored as JSON). */
