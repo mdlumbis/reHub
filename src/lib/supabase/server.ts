@@ -37,7 +37,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
 
   const { data } = await supabase
     .from("profiles")
-    .select("id, role, full_name, email, username, first_name, last_name")
+    .select("id, role, full_name, email, username, first_name, last_name, is_admin, is_active")
     .eq("id", user.id)
     .single();
 

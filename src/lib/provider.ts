@@ -27,7 +27,7 @@ export async function getProviderContext(): Promise<ProviderContext> {
     const supabase = await createClient();
     const { data } = await supabase
       .from("provider_details")
-      .select("profession, specializations, fee_min, fee_max, verification_status, photo_url, prc_status")
+      .select("profession, specializations, fee_min, fee_max, verification_status, photo_url, prc_status, verification_note")
       .eq("profile_id", profile.id)
       .single();
     details = data;

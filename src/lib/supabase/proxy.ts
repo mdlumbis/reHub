@@ -34,6 +34,24 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
+
+  // Admin area: signed-in admins only.
+  if (path === "/admin" || path.startsWith("/admin/")) {
+    if (!user) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = `?next=${encodeURIComponent(path)}`;
+      return NextResponse.redirect(url);
+    }
+    const { data: me } = await supabase.from("profiles").select("is_admin, is_active").eq("id", user.id).single();
+    if (!me?.is_admin || !me.is_active) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    return response;
+  }
   const guard = PROTECTED.find((p) => path === p.prefix || path.startsWith(`${p.prefix}/`));
 
   if (guard && !user) {

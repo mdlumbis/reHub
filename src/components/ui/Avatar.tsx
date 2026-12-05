@@ -1,7 +1,30 @@
 import Image from "next/image";
-import { initials } from "@/lib/format";
+import { createAvatar } from "@dicebear/core";
+import { notionists } from "@dicebear/collection";
 
-/** Profile photo if there is one, otherwise initials. `shape` matches the mockups: round in lists, square on profiles. */
+// Soft backgrounds that match the theme (DiceBear wants hex without '#').
+const BACKGROUNDS = ["d4e6e0", "dbe7f0", "efe6dc", "e6f0ec"];
+
+/**
+ * Illustrated placeholder (DiceBear "Notionists", CC0) for people without a photo.
+ * Same name -> same face, so it stays stable across pages.
+ */
+function placeholderAvatar(seed: string) {
+  return createAvatar(notionists, {
+    seed,
+    backgroundColor: BACKGROUNDS,
+    backgroundType: ["solid"],
+    gestureProbability: 0,
+    bodyIconProbability: 0,
+    glassesProbability: 20,
+    glasses: ["variant03", "variant08", "variant11"],
+    lips: ["variant03", "variant05", "variant09", "variant14", "variant17", "variant21", "variant22"],
+    beardProbability: 10,
+    beard: ["variant01", "variant02"],
+  }).toDataUri();
+}
+
+/** Profile photo if there is one, otherwise an illustrated avatar. `shape`: round in lists, square on profiles. */
 export function Avatar({
   photoUrl,
   firstName,
@@ -19,29 +42,18 @@ export function Avatar({
 }) {
   const radius = shape === "circle" ? "rounded-full" : "rounded-2xl";
   const alt = [firstName, lastName].filter(Boolean).join(" ");
-
-  if (photoUrl) {
-    return (
-      <Image
-        src={photoUrl}
-        alt={alt}
-        width={size}
-        height={size}
-        // Uploaded photos live on Supabase Storage (already resized); local SVGs can't be optimized.
-        unoptimized={photoUrl.endsWith(".svg") || !photoUrl.startsWith("/")}
-        className={`${radius} shrink-0 object-cover ${className}`}
-        style={{ width: size, height: size }}
-      />
-    );
-  }
+  const src = photoUrl || placeholderAvatar(alt || "reHUB");
 
   return (
-    <span
-      className={`flex shrink-0 items-center justify-center bg-brand-soft font-medium text-brand ${radius} ${className}`}
-      style={{ width: size, height: size, fontSize: size * 0.32 }}
-      aria-label={alt}
-    >
-      {initials(firstName, lastName)}
-    </span>
+    <Image
+      src={src}
+      alt={alt}
+      width={size}
+      height={size}
+      // Uploaded photos (Supabase Storage), local SVGs and data URIs are served as-is.
+      unoptimized
+      className={`${radius} shrink-0 bg-brand-soft object-cover ${className}`}
+      style={{ width: size, height: size }}
+    />
   );
 }

@@ -112,6 +112,9 @@ export async function saveProfile(_prev: FormState, fd: FormData): Promise<FormS
     return { error: "We couldn't save your profile. Please try again." };
   }
 
+  // If reHUB rejected the profile earlier, saving sends it back for review (keeps the note for the admin).
+  await supabase.rpc("request_verification_review");
+
   revalidatePath("/provider", "layout");
   return { ok: true };
 }
@@ -132,6 +135,7 @@ export async function setPrcId(path: string): Promise<FormState> {
   if (!path.startsWith(`${uid}/`)) return { error: "Invalid file." };
   const { error } = await supabase.from("provider_details").update({ prc_id_path: path }).eq("profile_id", uid);
   if (error) return { error: "We couldn't save your PRC ID." };
+  await supabase.rpc("request_verification_review");
   revalidatePath("/provider/profile");
   return { ok: true };
 }

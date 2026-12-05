@@ -30,6 +30,11 @@ export async function MainNav() {
         <NavLinks />
         {profile ? (
           <div className="flex items-center gap-4">
+            {profile.is_admin && (
+              <Link href="/admin" className="rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white hover:opacity-90">
+                Admin
+              </Link>
+            )}
             <span className="hidden text-sm text-muted sm:inline">Hello, {firstName}</span>
             <Link href={inbox} className="relative text-muted hover:text-ink" aria-label={`Messages${unread ? `, ${unread} unread` : ""}`}>
               <MessageSquare className="h-5 w-5" />

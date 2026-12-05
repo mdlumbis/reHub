@@ -73,6 +73,13 @@ export default async function ProviderProfilePage() {
         }
       />
 
+      {d?.verification_status === "rejected" && d.verification_note && (
+        <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5">
+          <p className="font-semibold text-ink">Verification needs your attention</p>
+          <p className="mt-1 text-sm text-body">{d.verification_note}</p>
+          <p className="mt-1 text-sm text-muted">Fix this below; reHUB will review your profile again.</p>
+        </div>
+      )}
       {!verified && (
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
           <p className="font-semibold text-ink">Your profile isn&apos;t visible to patients yet</p>
