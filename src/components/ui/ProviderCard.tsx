@@ -49,17 +49,21 @@ export function ProviderCard({ p, locationParam }: { p: SearchResult; locationPa
         <div>
           <p className="text-[11px] font-medium tracking-wide text-muted uppercase">Earliest available</p>
           <p className="mt-1 font-semibold text-brand">{earliest ?? "No open slots"}</p>
-          {p.min_fee !== null && (
+          {p.min_fee !== null ? (
             <p className="mt-1 text-xs text-muted">From {formatPeso(p.min_fee)} starting fee</p>
+          ) : (
+            <p className="mt-1 text-xs text-muted">Online booking not open yet</p>
           )}
         </div>
         <div className="flex gap-2">
-          <Link
-            href={`${profileHref}#availability`}
-            className="flex h-11 flex-1 items-center justify-center rounded-lg bg-brand text-sm font-semibold text-white hover:bg-brand-hover"
-          >
-            Book
-          </Link>
+          {p.min_fee !== null && (
+            <Link
+              href={`${profileHref}#availability`}
+              className="flex h-11 flex-1 items-center justify-center rounded-lg bg-brand text-sm font-semibold text-white hover:bg-brand-hover"
+            >
+              Book
+            </Link>
+          )}
           <Link
             href={profileHref}
             className="flex h-11 flex-1 items-center justify-center rounded-lg border border-line text-sm font-semibold text-ink hover:border-brand"

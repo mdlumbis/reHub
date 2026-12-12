@@ -13,6 +13,7 @@ import {
   type AppointmentStatus,
 } from "@/lib/provider";
 import { formatTime, now, VISIT_MODE_LABEL } from "@/lib/format";
+import { createClient } from "@/lib/supabase/server";
 
 const TONE: Record<AppointmentStatus, "brand" | "amber" | "green" | "muted" | "red"> = {
   booked: "muted",
@@ -32,6 +33,12 @@ export default async function ProviderDashboardPage() {
     getUnreadMessageCount(),
   ]);
   const newReferrals = received.filter((r) => r.status === "sent");
+  const supabase = await createClient();
+  const { count: serviceCount } = await supabase
+    .from("services")
+    .select("id", { count: "exact", head: true })
+    .eq("provider_id", profile.id)
+    .eq("is_active", true);
   const at = now();
 
   const today = new Intl.DateTimeFormat("en-GB", {
@@ -64,6 +71,24 @@ export default async function ProviderDashboardPage() {
           </Link>
         </div>
       </div>
+
+      {details?.verification_status === "verified" && serviceCount === 0 && (
+        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex gap-3">
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+            <div>
+              <p className="font-semibold text-ink">Patients can find you, but can&apos;t book yet</p>
+              <p className="mt-1 text-sm text-body">Add at least one service with a starting fee to open online booking.</p>
+            </div>
+          </div>
+          <Link
+            href="/provider/fees-coverage"
+            className="shrink-0 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-amber-200 hover:ring-amber-300"
+          >
+            Add services
+          </Link>
+        </div>
+      )}
 
       {details?.verification_status !== "verified" && (
         <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between">

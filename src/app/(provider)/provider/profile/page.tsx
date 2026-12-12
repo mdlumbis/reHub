@@ -33,6 +33,12 @@ export default async function ProviderProfilePage() {
       .order("is_primary", { ascending: false }),
   ]);
 
+  const { count: serviceCount } = await supabase
+    .from("services")
+    .select("id", { count: "exact", head: true })
+    .eq("provider_id", profile.id)
+    .eq("is_active", true);
+
   const prcUrl = d?.prc_id_path
     ? (await supabase.storage.from("prc-ids").createSignedUrl(d.prc_id_path, 600)).data?.signedUrl ?? null
     : null;
@@ -56,6 +62,7 @@ export default async function ProviderProfilePage() {
     !d?.headline && "Write a short introduction",
     !clinics.length && "Add where you practise",
     !d?.prc_id_path && "Upload your PRC ID",
+    !serviceCount && "Add services and fees (Fees & coverage)",
   ].filter(Boolean) as string[];
 
   return (

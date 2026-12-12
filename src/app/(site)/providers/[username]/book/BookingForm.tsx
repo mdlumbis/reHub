@@ -273,6 +273,15 @@ export function BookingForm({
           </p>
         </div>
 
+        {!services.length && (
+          <p className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            This provider hasn&apos;t listed services and fees yet, so this visit can&apos;t be booked online. Go back to send
+            them a message instead.
+          </p>
+        )}
+        {services.length > 0 && !service && (
+          <p className="mt-6 text-sm text-amber-800">Choose a service to continue.</p>
+        )}
         <div className="mt-6">
           <FormError message={state?.error} />
         </div>
