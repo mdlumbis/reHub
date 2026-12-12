@@ -18,6 +18,11 @@
   --color-line: #e3e7e5;         /* borders */
   --color-canvas: #f6f6f4;       /* page background */
 
+  /* Logo wordmark (src/components/layout/Logo.tsx) */
+  --color-logo-blue: #1b78a0;
+  --color-logo-teal: #1f9a8c;
+  --color-logo-green: #5db36e;
+
   /* Illustrations only (src/components/illustrations) */
   --color-illus-leaf: #7fb88f;
   --color-illus-sky: #dbe7f0;
