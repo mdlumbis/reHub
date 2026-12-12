@@ -12,7 +12,11 @@ import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { HeroTeam } from "@/components/home/HeroTeam";
 import { HeroVisual } from "@/components/home/HeroVisual";
 import { SearchBar } from "@/components/ui/SearchBar";
-import { COVERAGE_OPTIONS, HERO_STATS, PHILHEALTH_PACKAGES, SPECIALTIES } from "@/lib/constants";
+import { COVERAGE_OPTIONS, PHILHEALTH_PACKAGES, SPECIALTIES } from "@/lib/constants";
+import { getHomeStats } from "@/lib/directory";
+
+// Live counts on every visit.
+export const dynamic = "force-dynamic";
 
 const ICONS = {
   stethoscope: Stethoscope,
@@ -21,7 +25,15 @@ const ICONS = {
   messages: MessagesSquare,
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const stats = await getHomeStats();
+  const heroStats = [
+    { value: stats.providers.toLocaleString("en-PH"), label: stats.providers === 1 ? "verified provider" : "verified providers" },
+    { value: stats.clinics.toLocaleString("en-PH"), label: stats.clinics === 1 ? "rehab clinic" : "rehab clinics" },
+    { value: "5 km", label: "radius ranking" },
+    { value: stats.hmos.toLocaleString("en-PH"), label: stats.hmos === 1 ? "HMO accepted" : "HMOs accepted" },
+  ];
+
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 lg:px-14">
       {/* Hero */}
@@ -48,7 +60,7 @@ export default function HomePage() {
         </div>
 
         <dl className="mt-7 grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {HERO_STATS.map((s) => (
+          {heroStats.map((s) => (
             <div key={s.label} className="flex items-baseline gap-3">
               <dt className="sr-only">{s.label}</dt>
               <dd className="text-2xl font-semibold text-brand">{s.value}</dd>
