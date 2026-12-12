@@ -198,3 +198,21 @@ export async function getLocationCoords(location: string | null) {
   const { data } = await supabase.from("locations").select("lat, lng").eq("name", location).maybeSingle();
   return data as { lat: number; lng: number } | null;
 }
+
+/** Live numbers for the homepage hero: verified providers, verified clinics, HMOs accepted by them. */
+export async function getHomeStats() {
+  if (!isSupabaseConfigured) return { providers: 0, clinics: 0, hmos: 0 };
+  const supabase = await createClient();
+  const [{ data: verified }, { count: clinics }, { data: accepted }] = await Promise.all([
+    supabase.from("public_providers").select("id"),
+    supabase.from("clinics").select("id", { count: "exact", head: true }).eq("address_verified", true),
+    supabase.from("provider_coverage").select("provider_id, coverage_id, coverage_options(kind)"),
+  ]);
+  const ids = new Set((verified ?? []).map((v) => v.id));
+  const hmos = new Set(
+    ((accepted ?? []) as unknown as { provider_id: string; coverage_id: number; coverage_options: { kind: string } | null }[])
+      .filter((a) => ids.has(a.provider_id) && a.coverage_options?.kind === "hmo")
+      .map((a) => a.coverage_id),
+  );
+  return { providers: ids.size, clinics: clinics ?? 0, hmos: hmos.size };
+}

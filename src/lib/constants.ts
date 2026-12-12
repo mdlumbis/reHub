@@ -27,11 +27,3 @@ export const COVERAGE_OPTIONS = [
   { label: "Etiqa", slug: "etiqa" },
   { label: "Pacific Cross", slug: "pacific-cross" },
 ];
-
-/** Placeholder numbers for the hero stats until real counts come from the database. */
-export const HERO_STATS = [
-  { value: "1,284", label: "verified providers" },
-  { value: "318", label: "rehab clinics" },
-  { value: "5 km", label: "radius ranking" },
-  { value: "23", label: "HMOs accepted" },
-];
