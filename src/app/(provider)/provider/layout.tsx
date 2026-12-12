@@ -19,6 +19,8 @@ export default async function ProviderLayout({ children }: { children: React.Rea
         profession={details?.profession ?? "Provider"}
         verified={details?.verification_status === "verified"}
         counts={{ referrals: inbox.length, messages: unread }}
+        email={profile.email}
+        isAdmin={!!profile.is_admin}
       />
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>

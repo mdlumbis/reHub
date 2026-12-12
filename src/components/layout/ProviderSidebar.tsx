@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Globe, LogOut, Menu, ShieldCheck, UserRound, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { Avatar } from "@/components/ui/Avatar";
 
@@ -46,6 +46,8 @@ export function ProviderSidebar({
   profession,
   verified,
   counts,
+  email,
+  isAdmin,
 }: {
   displayName: string;
   firstName: string;
@@ -54,6 +56,8 @@ export function ProviderSidebar({
   profession: string;
   verified: boolean;
   counts: Record<Badge, number>;
+  email: string | null;
+  isAdmin: boolean;
 }) {
   const pathname = usePathname();
   const isActive = (href: string) =>
@@ -64,6 +68,7 @@ export function ProviderSidebar({
         : pathname.startsWith(href);
 
   const [open, setOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const total = counts.referrals + counts.messages;
 
   return (
@@ -92,15 +97,46 @@ export function ProviderSidebar({
           <Logo />
         </div>
 
-        <div className="mt-2 flex items-center gap-3 lg:mt-8 lg:block">
-          <Avatar photoUrl={photoUrl} firstName={firstName} lastName={lastName} size={44} />
-          <div>
-            <p className="font-semibold text-ink lg:mt-3">{displayName}</p>
-            <p className="text-sm text-muted">
-              {profession}
-              {!verified && <span className="text-amber-700"> · Not yet verified</span>}
-            </p>
-          </div>
+        {/* Account: click to show the account links and log out (opens in place, so the sidebar never clips it). */}
+        <div className="mt-2 lg:mt-8">
+          <button
+            type="button"
+            onClick={() => setAccountOpen((o) => !o)}
+            aria-expanded={accountOpen}
+            aria-controls="provider-account"
+            className="flex w-full items-center gap-3 rounded-xl p-1.5 text-left hover:bg-canvas"
+          >
+            <Avatar photoUrl={photoUrl} firstName={firstName} lastName={lastName} size={44} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-semibold text-ink">{displayName}</span>
+              <span className="block truncate text-sm text-muted">
+                {profession}
+                {!verified && <span className="text-amber-700"> · Not yet verified</span>}
+              </span>
+            </span>
+            <ChevronDown className={`h-4 w-4 shrink-0 text-muted transition-transform ${accountOpen ? "rotate-180" : ""}`} />
+          </button>
+          {accountOpen && (
+            <div id="provider-account" className="mt-2 rounded-xl border border-line p-1.5">
+              {email && <p className="truncate px-3 pt-1.5 pb-2 text-xs text-muted">{email}</p>}
+              {isAdmin && (
+                <Link href="/admin" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink hover:bg-canvas">
+                  <ShieldCheck className="h-4 w-4 text-muted" /> Admin
+                </Link>
+              )}
+              <Link href="/provider/profile" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink hover:bg-canvas">
+                <UserRound className="h-4 w-4 text-muted" /> My profile
+              </Link>
+              <Link href="/" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink hover:bg-canvas">
+                <Globe className="h-4 w-4 text-muted" /> View site
+              </Link>
+              <form action="/auth/signout" method="post">
+                <button className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50">
+                  <LogOut className="h-4 w-4" /> Log out
+                </button>
+              </form>
+            </div>
+          )}
         </div>
 
         <nav className="mt-6 flex flex-col gap-5 lg:mt-8">
@@ -134,11 +170,6 @@ export function ProviderSidebar({
           <Link href="/help" className="flex items-center gap-1 hover:text-ink">
             Help &amp; support <ArrowUpRight className="h-3 w-3" />
           </Link>
-          <form action="/auth/signout" method="post">
-            <button className="mt-2 flex items-center gap-1.5 hover:text-ink">
-              <LogOut className="h-3.5 w-3.5" /> Log out
-            </button>
-          </form>
         </div>
       </div>
     </aside>

@@ -1,8 +1,9 @@
 // Always render per request: admin data changes constantly.
 export const dynamic = "force-dynamic";
 
-import Link from "next/link";
-import { LogOut, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { UserMenu } from "@/components/layout/UserMenu";
+import { userMenuItems } from "@/lib/user-menu";
 import { Logo } from "@/components/layout/Logo";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { getCurrentProfile } from "@/lib/supabase/server";
@@ -22,15 +23,16 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                 <ShieldCheck className="h-3.5 w-3.5" /> Admin
               </span>
             </div>
-            <div className="flex items-center gap-4 text-sm text-muted">
-              <span className="hidden sm:inline">{me?.full_name ?? me?.email}</span>
-              <Link href="/" className="hover:text-ink">View site</Link>
-              <form action="/auth/signout" method="post">
-                <button className="flex items-center gap-1 hover:text-ink">
-                  <LogOut className="h-4 w-4" /> <span className="hidden sm:inline">Log out</span>
-                </button>
-              </form>
-            </div>
+            {me && (
+              <UserMenu
+                name={me.full_name || me.email || "Admin"}
+                email={me.email}
+                firstName={me.first_name}
+                lastName={me.last_name}
+                isAdmin
+                items={userMenuItems(me, { inAdmin: true })}
+              />
+            )}
           </div>
           <AdminNav counts={{ verification: stats?.pending_providers ?? 0, clinics: stats?.pending_clinics ?? 0 }} />
         </div>
