@@ -167,7 +167,13 @@ export default async function ProviderProfilePage({ params, searchParams }: Page
                 </WeekLink>
               </div>
             </div>
-            <SlotGrid days={days} slots={slots} hrefFor={bookHref} />
+            {services.length ? (
+              <SlotGrid days={days} slots={slots} hrefFor={bookHref} />
+            ) : (
+              <p className="mt-4 rounded-lg bg-canvas px-4 py-3 text-sm text-body">
+                Online booking opens once this provider adds their services and fees. You can message them in the meantime.
+              </p>
+            )}
           </section>
         </div>
 
@@ -183,7 +189,9 @@ export default async function ProviderProfilePage({ params, searchParams }: Page
               )}
               The final amount is set on the day of treatment and depends on the management given.
             </p>
-            {earliest ? (
+            {!services.length ? (
+              <p className="mt-4 text-sm text-muted">Online booking isn&apos;t available yet: no services listed.</p>
+            ) : earliest ? (
               <>
                 <p className="mt-4 flex items-center gap-2 font-semibold text-ink">
                   <CalendarDays className="h-5 w-5 text-brand" /> {formatSlotLabel(earliest.starts_at)}
